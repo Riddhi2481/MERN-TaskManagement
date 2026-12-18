@@ -1,0 +1,56 @@
+
+.task-details-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  overflow-y: auto;
+}
+
+.task-details {
+  width: 100%;
+  max-width: 750px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 14px;
+}
+
+.task-details-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.task-details-header button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #ef4444;
+  color: white;
+  cursor: pointer;
+}
+
+.task-basic-info {
+  line-height: 1.8;
+}
+
+.task-basic-info h3 {
+  color: #1f2937;
+}
+
+.task-basic-info p {
+  color: #4b5563;
+}
+
+@media (max-width: 600px) {
+  .task-details {
+    padding: 15px;
+  }
+}

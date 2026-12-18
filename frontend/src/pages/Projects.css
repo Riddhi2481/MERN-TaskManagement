@@ -1,0 +1,120 @@
+.projects-page {
+  min-height: 100vh;
+  padding: 40px;
+  background: #f5f7fb;
+}
+
+.projects-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.projects-header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.projects-header p {
+  color: #64748b;
+  margin-top: 8px;
+}
+
+.projects-header button {
+  border: none;
+  background: #2563eb;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.project-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.project-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.project-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: #eef4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.project-card h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.project-card p {
+  margin: 0 0 10px;
+  color: #64748b;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status.active {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.status.completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.project-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.project-actions button {
+  padding: 9px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  background: white;
+}
+
+.view-btn {
+  border: 1px solid #cbd5e1;
+}
+
+.edit-btn {
+  border: 1px solid #2563eb;
+  color: #2563eb;
+}
+
+.delete-btn {
+  border: 1px solid #ef4444;
+  color: #ef4444;
+}

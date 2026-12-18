@@ -1,0 +1,107 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "TeamFlow Vite dev server",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"frontend",
+				"run",
+				"dev",
+				"--",
+				"--host",
+				"127.0.0.1",
+				"--port",
+				"5173"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start TeamFlow backend",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"backend",
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Find backend watcher PID",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"backend\\find-watcher.ps1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "List node process IDs",
+			"type": "shell",
+			"command": "Get-Process",
+			"args": [
+				"node"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Identify node process IDs",
+			"type": "shell",
+			"command": "Get-Process node | Select-Object Id,Path",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Identify backend watcher PID",
+			"type": "shell",
+			"command": "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*nodemon src/server.js*' } | Select-Object ProcessId,CommandLine",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Find actual nodemon process",
+			"type": "shell",
+			"command": "Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -like '*nodemon*src/server.js*' } | ForEach-Object { \"$($_.ProcessId)|$($_.CommandLine)\" }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Identify backend node process",
+			"type": "shell",
+			"command": "Get-CimInstance Win32_Process -Filter \"name='node.exe' AND commandline LIKE '%nodemon%'\" | Select-Object ProcessId,CommandLine",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Identify backend node watcher",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-File",
+				"backend\\find-watcher.ps1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stop failed backend watcher",
+			"type": "shell",
+			"command": "Stop-Process -Id 24352",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

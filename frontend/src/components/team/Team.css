@@ -1,0 +1,84 @@
+
+.team-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.team-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.team-heading h3 {
+  font-size: 18px;
+  color: #1f2937;
+}
+
+.team-heading span {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.team-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.member-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  min-width: 240px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.member-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #4338ca;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.member-info h4 {
+  margin: 0 0 4px;
+  color: #1f2937;
+  font-size: 14px;
+}
+
+.member-info p {
+  margin: 0 0 6px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.member-role {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .member-card {
+    width: 100%;
+  }
+}

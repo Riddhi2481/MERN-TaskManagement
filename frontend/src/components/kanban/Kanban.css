@@ -1,0 +1,71 @@
+
+.kanban-container {
+  padding: 30px;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.kanban-container h1 {
+  margin-bottom: 8px;
+  color: #1e293b;
+}
+
+.kanban-container p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.kanban-column {
+  background: #eef2f7;
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 400px;
+}
+
+.kanban-column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.kanban-column-header h3 {
+  font-size: 15px;
+  color: #334155;
+}
+
+.kanban-column-header span {
+  background: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.kanban-drop-zone {
+  min-height: 250px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+  .kanban-board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+}
