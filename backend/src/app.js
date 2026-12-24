@@ -15,8 +15,10 @@ const app = express();
 // CORS configuration: Local + Production
 const allowedOrigins = [
   "http://localhost:5173",
+  "http://127.0.0.1:5173",
   "https://mern-taskmanagement-frontend.vercel.app",
   process.env.CLIENT_URL,
+  process.env.FRONTEND_URL,
 ].filter(Boolean);
 
 app.use(
