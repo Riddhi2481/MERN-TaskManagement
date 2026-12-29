@@ -1,5 +1,20 @@
 
-const TaskCard = ({ task, onEdit, onDelete, onView }) => {
+const TaskCard = ({ task, user, onEdit, onDelete, onView }) => {
+  const createdById = task.createdBy?._id || task.createdBy;
+  const assignedToId = task.assignedTo?._id || task.assignedTo;
+  const projectOwnerId =
+    task.project?.createdBy?._id || task.project?.createdBy;
+  const userId = user?.id?.toString();
+  const canManage =
+    user?.role === "admin" ||
+    createdById?.toString() === userId ||
+    assignedToId?.toString() === userId ||
+    projectOwnerId?.toString() === userId;
+  const canDelete =
+    user?.role === "admin" ||
+    createdById?.toString() === userId ||
+    projectOwnerId?.toString() === userId;
+
   return (
     <div className="task-card">
 
@@ -26,13 +41,17 @@ const TaskCard = ({ task, onEdit, onDelete, onView }) => {
           View
         </button>
 
-        <button onClick={() => onEdit(task)}>
-          Edit
-        </button>
+        {canManage && (
+          <button onClick={() => onEdit(task)}>
+            Edit
+          </button>
+        )}
 
-        <button onClick={() => onDelete(task._id)}>
-          Delete
-        </button>
+        {canDelete && (
+          <button onClick={() => onDelete(task._id)}>
+            Delete
+          </button>
+        )}
       </div>
 
     </div>

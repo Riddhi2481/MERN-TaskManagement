@@ -1,10 +1,20 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import {
+  getNotifications,
+  markNotificationRead,
+} from "../../services/notificationService";
 import "./Layout.css";
 
 const Navbar = () => {
   const [search, setSearch] = useState("");
   const [user, setUser] = useState({});
+  const [notifications, setNotifications] = useState([]);
+  const [notificationOpen, setNotificationOpen] = useState(false);
+  const [notificationLoading, setNotificationLoading] = useState(false);
+  const [notificationError, setNotificationError] = useState("");
+  const { user: authUser } = useAuth();
 
   const location = useLocation();
 
@@ -19,6 +29,61 @@ const Navbar = () => {
       setUser({});
     }
   }, [location]);
+
+  const loadNotifications = useCallback(async () => {
+    try {
+      setNotificationLoading(true);
+      setNotificationError("");
+
+      const response = await getNotifications();
+      setNotifications(response.notifications || []);
+    } catch (error) {
+      setNotificationError(
+        error.response?.data?.message ||
+        "Failed to load notifications"
+      );
+    } finally {
+      setNotificationLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!authUser) {
+      setNotifications([]);
+      return;
+    }
+
+    loadNotifications();
+  }, [authUser, loadNotifications]);
+
+  useEffect(() => {
+    if (authUser && notificationOpen) {
+      loadNotifications();
+    }
+  }, [notificationOpen, authUser, loadNotifications]);
+
+  const unreadCount = notifications.filter(
+    (notification) => !notification.isRead
+  ).length;
+
+  const handleMarkRead = async (notificationId) => {
+    try {
+      await markNotificationRead(notificationId);
+
+      setNotifications((previous) =>
+        previous.map((notification) =>
+          notification._id === notificationId
+            ? { ...notification, isRead: true }
+            : notification
+        )
+      );
+    } catch (error) {
+      setNotificationError(
+        error.response?.data?.message ||
+        "Failed to update notification"
+      );
+    }
+  };
 
   const userName = user?.name || "User";
 
@@ -58,10 +123,54 @@ const Navbar = () => {
           type="button"
           className="notification-button"
           aria-label="Notifications"
+          onClick={() =>
+            setNotificationOpen((open) => !open)
+          }
         >
           ♢
-          <span className="notification-badge"></span>
+          {unreadCount > 0 && (
+            <span className="notification-badge">
+              {unreadCount}
+            </span>
+          )}
         </button>
+
+        {notificationOpen && (
+          <div className="notification-panel">
+            <strong>Notifications</strong>
+
+            {notificationLoading ? (
+              <p>Loading notifications...</p>
+            ) : notificationError ? (
+              <p className="notification-error">
+                {notificationError}
+              </p>
+            ) : notifications.length === 0 ? (
+              <p>No notifications yet.</p>
+            ) : (
+              notifications.map((notification) => (
+                <button
+                  type="button"
+                  key={notification._id}
+                  className={`notification-item ${
+                    notification.isRead ? "read" : ""
+                  }`}
+                  onClick={() =>
+                    handleMarkRead(notification._id)
+                  }
+                  disabled={notification.isRead}
+                >
+                  <span>{notification.message}</span>
+                  <small>
+                    {new Date(
+                      notification.createdAt
+                    ).toLocaleString()}
+                  </small>
+                </button>
+              ))
+            )}
+          </div>
+        )}
 
         <div className="profile">
           <div className="profile-avatar">

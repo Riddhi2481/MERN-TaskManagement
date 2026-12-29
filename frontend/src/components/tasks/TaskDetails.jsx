@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import TeamMembers from "../team/TeamMembers";
 import FileUpload from "../attachments/FileUpload";
@@ -12,10 +12,23 @@ const TaskDetails = ({ task, onClose }) => {
     task?.attachments || []
   );
 
+  useEffect(() => {
+    setAttachments(task?.attachments || []);
+  }, [task]);
+
   if (!task) return null;
 
   const handleAttachmentUpload = (newAttachment) => {
     setAttachments((prev) => [...prev, newAttachment]);
+  };
+
+  const handleAttachmentRemove = (attachmentId) => {
+    setAttachments((prev) =>
+      prev.filter(
+        (attachment) =>
+          attachment._id !== attachmentId
+      )
+    );
   };
 
   return (
@@ -69,8 +82,10 @@ const TaskDetails = ({ task, onClose }) => {
         {/* FILE ATTACHMENTS */}
         <FileUpload
           taskId={task._id}
+          task={task}
           attachments={attachments}
           onUpload={handleAttachmentUpload}
+          onRemove={handleAttachmentRemove}
         />
 
         {/* COMMENTS */}

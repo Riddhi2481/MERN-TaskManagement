@@ -77,6 +77,57 @@
   cursor: pointer;
 }
 
+.comment-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.comment-actions button {
+  background: transparent;
+  border: none;
+  color: #4f46e5;
+  cursor: pointer;
+}
+
+.comment-actions .delete-comment {
+  color: #dc2626;
+}
+
+.comment-edit-form {
+  margin-top: 12px;
+}
+
+.comment-edit-form textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  resize: vertical;
+  font: inherit;
+}
+
+.comment-edit-form > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.comment-edit-form button {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #4f46e5;
+  color: #fff;
+  cursor: pointer;
+}
+
+.comment-edit-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .empty-comments {
   color: #6b7280;
   text-align: center;

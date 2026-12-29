@@ -9,10 +9,11 @@ import {
 } from "@dnd-kit/core";
 
 import KanbanColumn from "./KanbanColumn";
+import {
+  getTasks,
+  updateTaskStatus as updateTaskStatusService,
+} from "../../services/taskService";
 import "./Kanban.css";
-
-// Backend API URL
-const API_URL = "http://localhost:5000/api";
 
 // Kanban columns
 const columns = [
@@ -61,27 +62,7 @@ const KanbanBoard = () => {
       setLoading(true);
       setError("");
 
-      const token = localStorage.getItem("token");
-
-      const response = await fetch(
-        `${API_URL}/tasks`,
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          data.message || "Failed to fetch tasks"
-        );
-      }
-
+      const data = await getTasks();
       setTasks(data.tasks || []);
 
     } catch (error) {
@@ -96,30 +77,7 @@ const KanbanBoard = () => {
   // UPDATE TASK STATUS API
   const updateTaskStatus = async (taskId, newStatus) => {
 
-    const token = localStorage.getItem("token");
-
-    const response = await fetch(
-      `${API_URL}/tasks/${taskId}/status`,
-      {
-        method: "PATCH",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          status: newStatus,
-        }),
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        data.message || "Failed to update task status"
-      );
-    }
-
+    const data = await updateTaskStatusService(taskId, newStatus);
     return data.task;
   };
 

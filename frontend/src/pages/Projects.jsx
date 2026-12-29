@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import projectService from "../services/projectService";
+import { useAuth } from "../context/AuthContext";
 
 import ProjectList from "../components/projects/ProjectList";
 import ProjectModal from "../components/projects/ProjectModal";
@@ -10,6 +11,7 @@ import Loader from "../components/common/Loader";
 import "./Projects.css";
 const Projects = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -146,6 +148,7 @@ const Projects = () => {
 
       <ProjectList
         projects={projects}
+        user={user}
         onView={handleView}
         onEdit={handleEdit}
         onDelete={handleDelete}

@@ -1,19 +1,38 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const TaskForm = ({
   initialData,
   onSubmit,
   onCancel,
+  loading = false,
 }) => {
 
   const [formData, setFormData] = useState({
     title: initialData?.title || "",
     description: initialData?.description || "",
     status: initialData?.status || "todo",
+    priority: initialData?.priority || "medium",
     project: initialData?.project?._id || initialData?.project || "",
     assignedTo: initialData?.assignedTo?._id || initialData?.assignedTo || "",
   });
+
+  useEffect(() => {
+    setFormData({
+      title: initialData?.title || "",
+      description: initialData?.description || "",
+      status: initialData?.status || "todo",
+      priority: initialData?.priority || "medium",
+      project:
+        initialData?.project?._id ||
+        initialData?.project ||
+        "",
+      assignedTo:
+        initialData?.assignedTo?._id ||
+        initialData?.assignedTo ||
+        "",
+    });
+  }, [initialData]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -60,7 +79,19 @@ const TaskForm = ({
       >
         <option value="todo">To Do</option>
         <option value="in-progress">In Progress</option>
-        <option value="completed">Completed</option>
+        <option value="review">Review</option>
+        <option value="done">Done</option>
+      </select>
+
+      <label>Priority</label>
+      <select
+        name="priority"
+        value={formData.priority}
+        onChange={handleChange}
+      >
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
       </select>
 
       <label>Project ID</label>
@@ -83,11 +114,19 @@ const TaskForm = ({
       />
 
       <div className="task-form-actions">
-        <button type="submit">
-          {initialData ? "Update Task" : "Create Task"}
+        <button type="submit" disabled={loading}>
+          {loading
+            ? "Saving..."
+            : initialData
+            ? "Update Task"
+            : "Create Task"}
         </button>
 
-        <button type="button" onClick={onCancel}>
+        <button
+          type="button"
+          onClick={onCancel}
+          disabled={loading}
+        >
           Cancel
         </button>
       </div>

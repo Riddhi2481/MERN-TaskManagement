@@ -1,11 +1,26 @@
 
 import { useState } from "react";
 import api from "../../services/api";
+import { useAuth } from "../../context/AuthContext";
 import "./FileUpload.css";
 
-const FileUpload = ({ taskId, attachments = [], onUpload }) => {
+const FileUpload = ({ taskId, task, attachments = [], onUpload, onRemove }) => {
+  const { user } = useAuth();
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [removingId, setRemovingId] = useState(null);
+  const [error, setError] = useState("");
+
+  const createdById = task?.createdBy?._id || task?.createdBy;
+  const assignedToId = task?.assignedTo?._id || task?.assignedTo;
+  const projectOwnerId =
+    task?.project?.createdBy?._id || task?.project?.createdBy;
+  const userId = user?.id?.toString();
+  const canManage =
+    user?.role === "admin" ||
+    createdById?.toString() === userId ||
+    assignedToId?.toString() === userId ||
+    projectOwnerId?.toString() === userId;
 
   const allowedTypes = [
     "image/jpeg",
@@ -43,6 +58,7 @@ const FileUpload = ({ taskId, attachments = [], onUpload }) => {
 
     try {
       setLoading(true);
+      setError("");
 
       const formData = new FormData();
       formData.append("file", file);
@@ -68,11 +84,31 @@ const FileUpload = ({ taskId, attachments = [], onUpload }) => {
 
       alert("File uploaded successfully!");
     } catch (error) {
-      alert(
-        error.response?.data?.message || "File upload failed."
-      );
+      setError(error.response?.data?.message || "File upload failed.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleRemove = async (attachmentId) => {
+    try {
+      setRemovingId(attachmentId);
+      setError("");
+
+      await api.delete(
+        `/tasks/${taskId}/attachments/${attachmentId}`
+      );
+
+      if (onRemove) {
+        onRemove(attachmentId);
+      }
+    } catch (error) {
+      setError(
+        error.response?.data?.message ||
+        "Failed to remove attachment."
+      );
+    } finally {
+      setRemovingId(null);
     }
   };
 
@@ -80,30 +116,34 @@ const FileUpload = ({ taskId, attachments = [], onUpload }) => {
     <div className="file-upload-section">
       <h3>Attachments</h3>
 
-      <div className="upload-box">
-        <input
-          id="task-file-input"
-          type="file"
-          accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
-          onChange={handleFileChange}
-        />
+      {canManage && (
+        <div className="upload-box">
+          <input
+            id="task-file-input"
+            type="file"
+            accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
+            onChange={handleFileChange}
+          />
 
-        <p>Maximum file size: 5 MB</p>
+          <p>Maximum file size: 5 MB</p>
 
-        {file && (
-          <p className="selected-file">
-            Selected: {file.name}
-          </p>
-        )}
+          {file && (
+            <p className="selected-file">
+              Selected: {file.name}
+            </p>
+          )}
 
-        <button
-          type="button"
-          onClick={handleUpload}
-          disabled={!file || loading}
-        >
-          {loading ? "Uploading..." : "Upload File"}
-        </button>
-      </div>
+          <button
+            type="button"
+            onClick={handleUpload}
+            disabled={!file || loading}
+          >
+            {loading ? "Uploading..." : "Upload File"}
+          </button>
+        </div>
+      )}
+
+      {error && <p className="attachment-error">{error}</p>}
 
       <div className="attachment-list">
         {attachments.length === 0 ? (
@@ -126,6 +166,21 @@ const FileUpload = ({ taskId, attachments = [], onUpload }) => {
               >
                 View
               </a>
+
+              {canManage && (
+                <button
+                  type="button"
+                  className="attachment-remove"
+                  onClick={() => handleRemove(attachment._id)}
+                  disabled={
+                    removingId === attachment._id
+                  }
+                >
+                  {removingId === attachment._id
+                    ? "Removing..."
+                    : "Remove"}
+                </button>
+              )}
             </div>
           ))
         )}

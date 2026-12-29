@@ -5,6 +5,7 @@ const TaskModal = ({
   initialData,
   onSubmit,
   onClose,
+  loading = false,
 }) => {
 
   return (
@@ -16,6 +17,7 @@ const TaskModal = ({
           className="task-modal-close"
           onClick={onClose}
           type="button"
+          disabled={loading}
         >
           ×
         </button>
@@ -24,6 +26,7 @@ const TaskModal = ({
           initialData={initialData}
           onSubmit={onSubmit}
           onCancel={onClose}
+          loading={loading}
         />
 
       </div>
