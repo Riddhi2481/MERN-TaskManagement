@@ -3,6 +3,7 @@ import TaskCard from "./TaskCard";
 
 const TaskList = ({
   tasks,
+  user,
   onEdit,
   onDelete,
   onView,
@@ -24,6 +25,7 @@ const TaskList = ({
         <TaskCard
           key={task._id}
           task={task}
+          user={user}
           onEdit={onEdit}
           onDelete={onDelete}
           onView={onView}

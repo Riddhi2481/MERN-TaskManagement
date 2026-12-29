@@ -1,6 +1,6 @@
 import ProjectCard from "./ProjectCard";    
 
-const ProjectList = ({ projects, onView, onEdit, onDelete }) => {
+const ProjectList = ({ projects, user, onView, onEdit, onDelete }) => {
     if(!projects || projects.length === 0) {
         return <p>No projects available.</p>;
     }
@@ -11,6 +11,7 @@ const ProjectList = ({ projects, onView, onEdit, onDelete }) => {
                 <ProjectCard
                     key={project._id}
                     project={project}
+                    user={user}
                     onView={onView}
                     onEdit={onEdit}
                     onDelete={onDelete}

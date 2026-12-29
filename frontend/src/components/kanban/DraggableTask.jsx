@@ -29,6 +29,14 @@ const DraggableTask = ({ task }) => {
         <p>{task.description}</p>
       )}
 
+      <span
+        className={`kanban-task-priority ${
+          task.priority || "medium"
+        }`}
+      >
+        {task.priority || "medium"}
+      </span>
+
       {task.assignedTo && (
         <small>
           Assigned to:{" "}

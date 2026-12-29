@@ -51,6 +51,7 @@ const register = async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        role: user.role,
       },
     });
   } catch (error) {
@@ -106,6 +107,7 @@ const login = async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        role: user.role,
       },
     });
   } catch (error) {
@@ -120,7 +122,8 @@ const login = async (req, res) => {
 // GET LOGGED-IN USER
 const getMe = async (req, res) => {
   try {
-    const user = await User.findById(req.user.id).select("_id name email");
+    const user = await User.findById(req.user.id)
+      .select("_id name email role");
 
     if (!user) {
       return res.status(404).json({
@@ -136,6 +139,7 @@ const getMe = async (req, res) => {
         _id: user._id,
         name: user.name,
         email: user.email,
+        role: user.role,
       },
     });
   } catch (error) {

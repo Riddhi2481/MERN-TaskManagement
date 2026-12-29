@@ -11,11 +11,12 @@ const {
 } = require("../controllers/projectController");
 
 const protect = require("../middleware/authMiddleware");
+const authorizeRoles = require("../middleware/roleMiddleware");
 
-router.post("/", protect, createProject);
-router.get("/", protect, getAllProjects);
-router.get("/:id", protect, getProjectById);
-router.put("/:id", protect, updateProject);
-router.delete("/:id", protect, deleteProject);
+router.post("/", protect, authorizeRoles("admin", "member"), createProject);
+router.get("/", protect, authorizeRoles("admin", "member"), getAllProjects);
+router.get("/:id", protect, authorizeRoles("admin", "member"), getProjectById);
+router.put("/:id", protect, authorizeRoles("admin", "member"), updateProject);
+router.delete("/:id", protect, authorizeRoles("admin", "member"), deleteProject);
 
 module.exports = router;

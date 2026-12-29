@@ -1,4 +1,9 @@
-const ProjectCard=({project,onView,onEdit,onDelete})=>{
+const ProjectCard=({project,user,onView,onEdit,onDelete})=>{
+  const createdById = project.createdBy?._id || project.createdBy;
+  const canManage =
+    user?.role === "admin" ||
+    createdById?.toString() === user?.id?.toString();
+
   return (
     <div className="project-card">
       <h3>{project.name}</h3>
@@ -11,13 +16,17 @@ const ProjectCard=({project,onView,onEdit,onDelete})=>{
           View
         </button>
 
-        <button onClick={() => onEdit(project)}>
-          Edit
-        </button>
+        {canManage && (
+          <button onClick={() => onEdit(project)}>
+            Edit
+          </button>
+        )}
 
-        <button onClick={() => onDelete(project._id)}>
-          Delete
-        </button>
+        {canManage && (
+          <button onClick={() => onDelete(project._id)}>
+            Delete
+          </button>
+        )}
     </div>
     </div>
   );

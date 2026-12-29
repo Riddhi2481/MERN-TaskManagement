@@ -75,3 +75,22 @@
   text-decoration: none;
   font-weight: 600;
 }
+
+.attachment-error {
+  color: #b91c1c;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.attachment-remove {
+  border: none;
+  background: transparent;
+  color: #b91c1c;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.attachment-remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

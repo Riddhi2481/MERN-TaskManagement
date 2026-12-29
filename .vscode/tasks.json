@@ -102,6 +102,114 @@
 			"command": "Stop-Process -Id 24352",
 			"isBackground": false,
 			"problemMatcher": []
-		}
+		},
+		{
+			"label": "Validate task controller syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"backend/src/controllers/taskController.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build frontend",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"frontend",
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect task controller diff",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"--no-pager",
+				"diff",
+				"--",
+				"backend/src/controllers/taskController.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Validate authorization changes",
+			"type": "shell",
+			"command": "node --check backend/src/middleware/authMiddleware.js; node --check backend/src/controllers/projectController.js; node --check backend/src/controllers/taskController.js; node --check backend/src/controllers/authController.js; node --check backend/src/routes/projectRoutes.js; node --check backend/src/routes/taskRoutes.js; npm --prefix frontend run build",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect authorization diff",
+			"type": "shell",
+			"command": "git --no-pager diff --check; git --no-pager diff --stat; git --no-pager diff -- backend/src/middleware/authMiddleware.js backend/src/controllers/projectController.js backend/src/controllers/taskController.js backend/src/controllers/authController.js backend/src/routes/projectRoutes.js backend/src/routes/taskRoutes.js",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run attachment validation",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"node --check backend/src/models/Task.js && node --check backend/src/controllers/attachmentController.js && node --check backend/src/routes/attachmentRoutes.js && npm --prefix frontend run build && git --no-pager diff --check"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check Task model",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"backend/src/models/Task.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check attachment controller",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"backend/src/controllers/attachmentController.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check attachment routes",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"backend/src/routes/attachmentRoutes.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check diff whitespace",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"--no-pager",
+				"diff",
+				"--check"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
 	]
 }

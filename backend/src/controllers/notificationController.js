@@ -2,7 +2,7 @@
 const Notification = require("../models/Notification");
 
 // GET NOTIFICATIONS
-const getNotifications = async (req, res) => {
+const getNotifications = async (req, res, next) => {
   try {
     const notifications = await Notification.find({
       recipient: req.user.id,
@@ -17,15 +17,12 @@ const getNotifications = async (req, res) => {
       notifications,
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    next(error);
   }
 };
 
 // MARK NOTIFICATION AS READ
-const markNotificationRead = async (req, res) => {
+const markNotificationRead = async (req, res, next) => {
   try {
     const notification = await Notification.findOne({
       _id: req.params.id,
@@ -49,10 +46,7 @@ const markNotificationRead = async (req, res) => {
       notification,
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    next(error);
   }
 };
 

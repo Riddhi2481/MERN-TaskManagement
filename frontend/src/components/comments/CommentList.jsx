@@ -2,8 +2,10 @@
 import { useEffect, useState } from "react";
 import {
   getComments,
+  updateComment,
   deleteComment,
 } from "../../services/commentService";
+import { useAuth } from "../../context/AuthContext";
 
 import CommentForm from "./CommentForm";
 import "./Comment.css";
@@ -11,10 +13,10 @@ import "./Comment.css";
 const CommentList = ({ taskId }) => {
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  const currentUser = JSON.parse(
-    localStorage.getItem("user") || "{}"
-  );
+  const [editingId, setEditingId] = useState(null);
+  const [editContent, setEditContent] = useState("");
+  const [saving, setSaving] = useState(false);
+  const { user: currentUser } = useAuth();
 
   const fetchComments = async () => {
     try {
@@ -37,6 +39,45 @@ const CommentList = ({ taskId }) => {
 
   const handleCommentAdded = (newComment) => {
     setComments((prev) => [newComment, ...prev]);
+  };
+
+  const handleEdit = (comment) => {
+    setEditingId(comment._id);
+    setEditContent(comment.content);
+  };
+
+  const handleCancelEdit = () => {
+    setEditingId(null);
+    setEditContent("");
+  };
+
+  const handleUpdate = async (commentId) => {
+    if (!editContent.trim()) return;
+
+    try {
+      setSaving(true);
+
+      const response = await updateComment(commentId, {
+        content: editContent.trim(),
+      });
+
+      setComments((prev) =>
+        prev.map((comment) =>
+          comment._id === commentId
+            ? response.comment
+            : comment
+        )
+      );
+
+      handleCancelEdit();
+    } catch (error) {
+      alert(
+        error.response?.data?.message ||
+        "Failed to update comment"
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleDelete = async (commentId) => {
@@ -78,7 +119,8 @@ const CommentList = ({ taskId }) => {
               comment.user?._id?.toString();
 
             const isOwner =
-              userId === currentUser._id?.toString();
+              userId ===
+              (currentUser?.id || currentUser?._id)?.toString();
 
             const isAdmin = currentUser.role === "admin";
 
@@ -96,16 +138,60 @@ const CommentList = ({ taskId }) => {
                   </div>
 
                   {(isOwner || isAdmin) && (
-                    <button
-                      className="delete-comment"
-                      onClick={() => handleDelete(comment._id)}
-                    >
-                      Delete
-                    </button>
+                    <div className="comment-actions">
+                      <button
+                        type="button"
+                        onClick={() => handleEdit(comment)}
+                      >
+                        Edit
+                      </button>
+
+                      <button
+                        className="delete-comment"
+                        onClick={() => handleDelete(comment._id)}
+                      >
+                        Delete
+                      </button>
+                    </div>
                   )}
                 </div>
 
-                <p>{comment.content}</p>
+                {editingId === comment._id ? (
+                  <div className="comment-edit-form">
+                    <textarea
+                      value={editContent}
+                      onChange={(event) =>
+                        setEditContent(event.target.value)
+                      }
+                      maxLength={2000}
+                    />
+
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleUpdate(comment._id)
+                        }
+                        disabled={
+                          saving ||
+                          !editContent.trim()
+                        }
+                      >
+                        {saving ? "Saving..." : "Save"}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={handleCancelEdit}
+                        disabled={saving}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <p>{comment.content}</p>
+                )}
               </div>
             );
           })}

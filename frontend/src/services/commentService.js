@@ -18,6 +18,15 @@ export const getComments = async (taskId) => {
   return response.data;
 };
 
+export const updateComment = async (commentId, data) => {
+  const response = await api.put(
+    `/comments/${commentId}`,
+    data
+  );
+
+  return response.data;
+};
+
 export const deleteComment = async (commentId) => {
   const response = await api.delete(
     `/comments/${commentId}`

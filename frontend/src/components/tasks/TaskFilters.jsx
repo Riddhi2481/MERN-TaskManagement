@@ -13,7 +13,8 @@ const TaskFilters = ({ filters, onFilterChange }) => {
         <option value="">All Statuses</option>
         <option value="todo">To Do</option>
         <option value="in-progress">In Progress</option>
-        <option value="completed">Completed</option>
+        <option value="review">Review</option>
+        <option value="done">Done</option>
       </select>
 
       <select

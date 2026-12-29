@@ -1,6 +1,11 @@
 
 const Project = require("../models/Project");
 
+const isAdmin = (req) => req.user.role === "admin";
+
+const isProjectOwner = (project, req) =>
+  project.createdBy.toString() === req.user.id;
+
 // CREATE PROJECT
 const createProject = async (req, res) => {
   try {
@@ -29,9 +34,12 @@ const createProject = async (req, res) => {
 // GET ALL PROJECTS
 const getAllProjects = async (req, res) => {
   try {
-    const projects = await Project.find({
-      createdBy: req.user.id,
-    }).populate("createdBy", "name email");
+    const filter = isAdmin(req)
+      ? {}
+      : { createdBy: req.user.id };
+
+    const projects = await Project.find(filter)
+      .populate("createdBy", "name email");
 
     res.status(200).json({
       success: true,
@@ -49,15 +57,20 @@ const getAllProjects = async (req, res) => {
 // GET PROJECT BY ID
 const getProjectById = async (req, res) => {
   try {
-    const project = await Project.findOne({
-      _id: req.params.id,
-      createdBy: req.user.id,
-    }).populate("createdBy", "name email");
+    const project = await Project.findById(req.params.id)
+      .populate("createdBy", "name email");
 
     if (!project) {
       return res.status(404).json({
         success: false,
         message: "Project not found",
+      });
+    }
+
+    if (!isAdmin(req) && !isProjectOwner(project, req)) {
+      return res.status(403).json({
+        success: false,
+        message: "Access denied",
       });
     }
 
@@ -78,11 +91,24 @@ const updateProject = async (req, res) => {
   try {
     const { name, description, status } = req.body;
 
-    const project = await Project.findOneAndUpdate(
-      {
-        _id: req.params.id,
-        createdBy: req.user.id,
-      },
+    const project = await Project.findById(req.params.id);
+
+    if (!project) {
+      return res.status(404).json({
+        success: false,
+        message: "Project not found",
+      });
+    }
+
+    if (!isAdmin(req) && !isProjectOwner(project, req)) {
+      return res.status(403).json({
+        success: false,
+        message: "Access denied",
+      });
+    }
+
+    const updatedProject = await Project.findByIdAndUpdate(
+      req.params.id,
       {
         name,
         description,
@@ -94,17 +120,10 @@ const updateProject = async (req, res) => {
       }
     ).populate("createdBy", "name email");
 
-    if (!project) {
-      return res.status(404).json({
-        success: false,
-        message: "Project not found",
-      });
-    }
-
     res.status(200).json({
       success: true,
       message: "Project updated successfully",
-      project,
+      project: updatedProject,
     });
   } catch (error) {
     res.status(500).json({
@@ -117,10 +136,7 @@ const updateProject = async (req, res) => {
 // DELETE PROJECT
 const deleteProject = async (req, res) => {
   try {
-    const project = await Project.findOneAndDelete({
-      _id: req.params.id,
-      createdBy: req.user.id,
-    });
+    const project = await Project.findById(req.params.id);
 
     if (!project) {
       return res.status(404).json({
@@ -128,6 +144,15 @@ const deleteProject = async (req, res) => {
         message: "Project not found",
       });
     }
+
+    if (!isAdmin(req) && !isProjectOwner(project, req)) {
+      return res.status(403).json({
+        success: false,
+        message: "Access denied",
+      });
+    }
+
+    await Project.findByIdAndDelete(req.params.id);
 
     res.status(200).json({
       success: true,

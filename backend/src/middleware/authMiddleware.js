@@ -1,7 +1,8 @@
 
 const jwt = require("jsonwebtoken");
+const User = require("../models/user");
 
-const protect = (req, res, next) => {
+const protect = async (req, res, next) => {
   const authHeader = req.headers.authorization;
 
   if (!authHeader) {
@@ -46,7 +47,19 @@ const protect = (req, res, next) => {
       });
     }
 
-    req.user = decoded;
+    const user = await User.findById(decoded.id).select("role");
+
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid or expired token",
+      });
+    }
+
+    req.user = {
+      ...decoded,
+      role: user.role,
+    };
 
     next();
   } catch (error) {

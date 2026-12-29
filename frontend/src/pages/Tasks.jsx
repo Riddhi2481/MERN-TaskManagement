@@ -13,16 +13,20 @@ import TaskModal from "../components/tasks/TaskModal";
 import TaskDetails from "../components/tasks/TaskDetails";
 import TaskFilters from "../components/tasks/TaskFilters";
 import TaskSearch from "../components/tasks/TaskSearch";
+import { useAuth } from "../context/AuthContext";
 
 import "./Tasks.css";
 
 const Tasks = () => {
+  const { user } = useAuth();
+
   // TASK DATA
   const [tasks, setTasks] = useState([]);
 
   // LOADING AND ERROR
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   // MODAL
   const [showModal, setShowModal] = useState(false);
@@ -48,6 +52,7 @@ const Tasks = () => {
     try {
       setLoading(true);
       setError("");
+      setSuccess("");
 
       const response = await getTasks();
 
@@ -71,11 +76,14 @@ const Tasks = () => {
     try {
       setSaving(true);
       setError("");
+      setSuccess("");
 
       if (selectedTask) {
         await updateTask(selectedTask._id, formData);
+        setSuccess("Task updated successfully.");
       } else {
         await createTask(formData);
+        setSuccess("Task created successfully.");
       }
 
       setShowModal(false);
@@ -199,6 +207,12 @@ const Tasks = () => {
         </div>
       )}
 
+      {success && (
+        <div className="tasks-success">
+          {success}
+        </div>
+      )}
+
       {/* TASK STATISTICS */}
       <div className="task-stats">
 
@@ -222,9 +236,9 @@ const Tasks = () => {
         </div>
 
         <div className="task-stat-card">
-          <span>Completed</span>
+          <span>Done</span>
           <h2>
-            {tasks.filter((t) => t.status === "completed").length}
+            {tasks.filter((t) => t.status === "done").length}
           </h2>
         </div>
 
@@ -264,6 +278,7 @@ const Tasks = () => {
         ) : (
           <TaskList
             tasks={filteredTasks}
+            user={user}
             onEdit={handleEdit}
             onDelete={handleDelete}
             onView={setViewTask}

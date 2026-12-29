@@ -27,7 +27,13 @@ const notificationSchema = new mongoose.Schema(
 
     type: {
       type: String,
-      enum: ["comment", "assignment", "team", "attachment"],
+      enum: [
+        "comment",
+        "assignment",
+        "status-change",
+        "team",
+        "attachment",
+      ],
       default: "comment",
     },
 

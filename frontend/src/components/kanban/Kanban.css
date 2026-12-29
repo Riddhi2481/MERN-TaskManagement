@@ -58,6 +58,32 @@
   font-size: 14px;
 }
 
+.kanban-task-priority {
+  display: inline-flex;
+  align-items: center;
+  margin: 8px 0;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.kanban-task-priority.low {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.kanban-task-priority.medium {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.kanban-task-priority.high {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
 @media (max-width: 1000px) {
   .kanban-board {
     grid-template-columns: repeat(2, 1fr);
