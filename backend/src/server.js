@@ -27,6 +27,10 @@ if (process.env.VERCEL !== "1") {
 
 // Vercel serverless handler
 const handler = async (req, res) => {
+  if (req.method === "OPTIONS") {
+    return app(req, res);
+  }
+
   try {
     // Ensure MongoDB is connected before handling requests
     await connectDB();
