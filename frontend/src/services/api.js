@@ -1,6 +1,11 @@
 import axios from "axios";
 
-const apiUrl = import.meta.env.VITE_API_URL?.trim();
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
+const apiUrl = configuredApiUrl
+  ? `${configuredApiUrl
+      .replace(/\/+$/, "")
+      .replace(/(?:\/api)+$/, "")}/api`
+  : "";
 
 if (
   import.meta.env.PROD &&
